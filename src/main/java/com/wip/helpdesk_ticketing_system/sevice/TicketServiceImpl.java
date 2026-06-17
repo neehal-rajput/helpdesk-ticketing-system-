@@ -6,10 +6,14 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.wip.helpdesk_ticketing_system.dto.TicketDto;
 import com.wip.helpdesk_ticketing_system.entity.Ticket;
+import com.wip.helpdesk_ticketing_system.entity.User;
 import com.wip.helpdesk_ticketing_system.enums.Status;
 import com.wip.helpdesk_ticketing_system.exception.TicketNotFoundException;
+import com.wip.helpdesk_ticketing_system.exception.UserNotFoundException;
 import com.wip.helpdesk_ticketing_system.repository.TicketRepository;
+import com.wip.helpdesk_ticketing_system.repository.UserRepository;
 
 @Service
 public class TicketServiceImpl implements TicketService {
@@ -17,11 +21,26 @@ public class TicketServiceImpl implements TicketService {
     @Autowired
     private TicketRepository ticketRepository;
 
-    @Override
-    public Ticket createTicket(Ticket ticket) {
+    @Autowired
+    private UserRepository userRepository;
 
-        ticket.setCreatedDate(LocalDateTime.now());
+    @Override
+    public Ticket createTicket(TicketDto dto) {
+
+        User user = userRepository.findById(dto.getUserId())
+                .orElseThrow(() ->
+                        new UserNotFoundException(dto.getUserId()));
+
+        Ticket ticket = new Ticket();
+
+        ticket.setTitle(dto.getTitle());
+        ticket.setDescription(dto.getDescription());
+        ticket.setPriority(dto.getPriority());
         ticket.setStatus(Status.OPEN);
+        ticket.setCreatedDate(LocalDateTime.now());
+
+        // Set User
+        ticket.setUser(user);
 
         return ticketRepository.save(ticket);
     }
@@ -33,7 +52,6 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     public Ticket getTicketById(Long id) {
-
         return ticketRepository.findById(id)
                 .orElseThrow(() ->
                         new TicketNotFoundException(id));
@@ -42,21 +60,18 @@ public class TicketServiceImpl implements TicketService {
     @Override
     public Ticket updateTicket(Long id, Ticket ticket) {
 
-        Ticket existingTicket = getTicketById(id);
+        Ticket existing = getTicketById(id);
 
-        existingTicket.setTitle(ticket.getTitle());
-        existingTicket.setDescription(ticket.getDescription());
-        existingTicket.setPriority(ticket.getPriority());
-        existingTicket.setStatus(ticket.getStatus());
+        existing.setTitle(ticket.getTitle());
+        existing.setDescription(ticket.getDescription());
+        existing.setPriority(ticket.getPriority());
+        existing.setStatus(ticket.getStatus());
 
-        return ticketRepository.save(existingTicket);
+        return ticketRepository.save(existing);
     }
 
     @Override
     public void deleteTicket(Long id) {
-
-        Ticket ticket = getTicketById(id);
-
-        ticketRepository.delete(ticket);
+        ticketRepository.delete(getTicketById(id));
     }
 }

@@ -1,73 +1,49 @@
 package com.wip.helpdesk_ticketing_system.dto;
 
-
-
-
 import com.wip.helpdesk_ticketing_system.enums.Priority;
-import com.wip.helpdesk_ticketing_system.enums.Status;
-
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 public class TicketDto {
 
+    private String title;
 
-@NotBlank(message = "Title is required")
-private String title;
+    private String description;
 
-@NotBlank(message = "Description is required")
-private String description;
+    private Priority priority;
 
-@NotNull(message = "Priority is required")
-private Priority priority;
+    private Long userId;
 
-private Status status;
+    public TicketDto() {
+    }
 
-@NotNull(message = "User Id is required")
-private Long userId;
+    public String getTitle() {
+        return title;
+    }
 
-public TicketDto() {
-}
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-public String getTitle() {
-    return title;
-}
+    public String getDescription() {
+        return description;
+    }
 
-public void setTitle(String title) {
-    this.title = title;
-}
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-public String getDescription() {
-    return description;
-}
+    public Priority getPriority() {
+        return priority;
+    }
 
-public void setDescription(String description) {
-    this.description = description;
-}
+    public void setPriority(Priority priority) {
+        this.priority = priority;
+    }
 
-public Priority getPriority() {
-    return priority;
-}
+    public Long getUserId() {
+        return userId;
+    }
 
-public void setPriority(Priority priority) {
-    this.priority = priority;
-}
-
-public Status getStatus() {
-    return status;
-}
-
-public void setStatus(Status status) {
-    this.status = status;
-}
-
-public Long getUserId() {
-    return userId;
-}
-
-public void setUserId(Long userId) {
-    this.userId = userId;
-}
-
-
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
 }

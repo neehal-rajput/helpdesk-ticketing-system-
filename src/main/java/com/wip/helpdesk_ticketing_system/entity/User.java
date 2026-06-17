@@ -2,12 +2,16 @@ package com.wip.helpdesk_ticketing_system.entity;
 
 
 
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wip.helpdesk_ticketing_system.enums.Role;
 
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "users")
+
 public class User {
 
     @Id
@@ -23,6 +27,10 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     private Role role;
+    
+    @OneToMany(mappedBy = "user")
+    @JsonIgnore
+    private List<Ticket> tickets;
 
     public User() {
     }
